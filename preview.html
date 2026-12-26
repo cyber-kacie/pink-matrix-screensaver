@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>Pink Matrix preview</title>
+<!-- Style: full black screen -->
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{display:block}</style>
+<canvas></canvas>
+<script>
+// Setup: canvas, grid size and random helper
+const cv=document.querySelector('canvas'),g=cv.getContext('2d'),W=16.5,H=22,R=(a,b)=>a+Math.random()*(b-a);
+let cols,rows,digits,drops;
+// New falling line
+const make=c=>({c,head:-R(0,rows),len:Math.floor(R(12,31)),speed:R(5,9),flash:0});
+// Build the grid to fit the window
+function build(){cv.width=innerWidth;cv.height=innerHeight;cols=Math.ceil(cv.width/W);rows=Math.ceil(cv.height/H);
+digits=Array.from({length:cols},()=>Array.from({length:rows},()=>R(0,2)|0));
+drops=Array.from({length:cols*2},(_,i)=>{const d=make(i%cols);d.head=R(0,rows+d.len);return d})}
+addEventListener('resize',build);build();
+// Animate and draw 20 times a second
+setInterval(()=>{g.shadowBlur=0;g.globalAlpha=1;g.fillStyle='#000';g.fillRect(0,0,cv.width,cv.height);
+g.font='bold 22px Menlo,monospace';g.textBaseline='top';
+digits.forEach(col=>col.forEach((_,r)=>{if(Math.random()<.04)col[r]=R(0,2)|0}));
+if(Math.random()<.075){const v=drops.filter(d=>d.head>=0&&d.head<rows);if(v.length)v[R(0,v.length)|0].flash=.35}
+drops.forEach((d,n)=>{if(Math.random()>.08)d.head+=d.speed*.05;d.flash=Math.max(0,d.flash-.05);
+if(Math.floor(d.head)-d.len>rows)d=drops[n]=make(d.c);
+for(let i=0;i<d.len;i++){const r=Math.floor(d.head)-i;if(r<0||r>=rows)continue;
+g.globalAlpha=1-i/d.len;g.fillStyle=i?'#ff2e9e':d.flash?'#fff':'#ff99d1';
+g.shadowColor=g.fillStyle;g.shadowBlur=i?0:d.flash?18:7;g.fillText(digits[d.c][r],d.c*W,r*H)}})},50);
+</script>

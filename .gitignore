@@ -1,0 +1,3 @@
+# Built files and Mac clutter (not saved to GitHub)
+build/
+.DS_Store

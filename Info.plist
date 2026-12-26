@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Info.plist: the ID card macOS reads to load the screen saver. -->
+<plist version="1.0"><dict>
+  <!-- Name, identifier and version -->
+  <key>CFBundleName</key><string>PinkMatrix</string>
+  <key>CFBundleIdentifier</key><string>com.example.pinkmatrix</string>
+  <key>CFBundleVersion</key><string>1</string>
+  <key>CFBundleShortVersionString</key><string>1.0</string>
+  <!-- The program file and bundle type -->
+  <key>CFBundleExecutable</key><string>PinkMatrix</string>
+  <key>CFBundlePackageType</key><string>BNDL</string>
+  <!-- The class in the Swift file that macOS starts -->
+  <key>NSPrincipalClass</key><string>PinkMatrixView</string>
+</dict></plist>
