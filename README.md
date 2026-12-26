@@ -1,5 +1,4 @@
-# Pink Matrix screen saver
-## [MADE IN CLAUDE]
+# Pink Matrix screen saver [MADE IN CLAUDE]
 
 Slow, glitchy pink 0s and 1s with random white head flashes, for macOS.
 
