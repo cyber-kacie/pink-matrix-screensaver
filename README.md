@@ -1,6 +1,6 @@
 # Pink Matrix screen saver [MADE IN CLAUDE]
 
-<img width="90" height="58" alt="image" src="https://github.com/user-attachments/assets/47424700-6f84-4ce3-a163-6d1784584e91" />
+<img width="1200" height="600" alt="image" src="https://github.com/user-attachments/assets/47424700-6f84-4ce3-a163-6d1784584e91" />
 
 Slow, glitchy pink 0s and 1s with random white head flashes, for macOS.
 
